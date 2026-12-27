@@ -1,5 +1,5 @@
 import {test, expect} from "@playwright/test"
-test("verify auto suggestion handling", async function({page}) {
+test("verify auto-suggestion handling", async function({page}) {
     await page.goto("https://www.google.com")
     await page.locator("//*[@name='q']").fill("Playwright")
     await page.waitForSelector("//li[@role='presentation']")
