@@ -17,7 +17,7 @@ test("verify alert confirm", async function({page}) {
     })
     await page.locator("//button[text()='Click for JS Confirm']").click()
 })
-test("verify alert prompt", async function({page}) {
+test("verify alert prompt",{tag: "@ui"}, async function({page}) {
     page.goto("https://the-internet.herokuapp.com/javascript_alerts")
     page.on('dialog', async function(dialogWindow) {
         expect(dialogWindow.type()).toContain("prompt")
