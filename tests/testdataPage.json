@@ -1,5 +1,9 @@
 {
     "id":1,
     "username":"mukesh1@gmail.com",
-    "password":"admin@123"    
+    "password":"admin@123",  
+    "name":"mukesh",
+    "email":"mukesh1@gmail.com", 
+    "currentAddress":"At/po-kankadahad, sadar, dhenkanal, Odisha, India",
+    "permanentAddress":"At/po-Sarangpur, Sribantpur, Jajpur, Odisha, India"  
 }
