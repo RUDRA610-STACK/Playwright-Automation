@@ -24,6 +24,12 @@ class ElementsPage{
         this.homeExtension="//span[@aria-label='Select Home']/preceding-sibling::span[@class='rc-tree-switcher rc-tree-switcher_close']"
         this.desktopExtension="//span[@aria-label='Select Desktop']/preceding-sibling::span[@class='rc-tree-switcher rc-tree-switcher_close']"
         this.documentsExtension="//span[@aria-label='Select Documents']/preceding-sibling::span[@class='rc-tree-switcher rc-tree-switcher_close']"
+        this.radioBtn="//*[text()='Radio Button']/parent::a"
+        this.radioBtnYes="#yesRadio"
+        this.radioBtnImpressive="#impressiveRadio"
+        this.radioBtntextYes="//label[@for='yesRadio']"
+        this.radioBtntextImpressive="//label[@for='impressiveRadio']"
+        this.radioBtnExpectedText="//span[@class='text-success']"
     }
     async validatePageURL(){
         await expect(this.page).toHaveURL("https://demoqa.com/elements")
@@ -58,7 +64,6 @@ class ElementsPage{
         await this.page.locator(this.checkDocuments).click()
     }
     async validatCheckboxSelection(){
-
         const allCheckbox=await this.page.locator(this.selectedCheckBox).allTextContents()
         const isChecked = await this.page.locator("//*[@area-checked='true']").all();
         const notChecked = await this.page.locator("//*[@area-checked='false']").all();
@@ -72,5 +77,18 @@ class ElementsPage{
             const expectedText = labelText.trim().toLowerCase();
             await expect(allCheckbox).not.toContain(expectedText)
         }
+    }
+    async clickRadiobtn(){
+        await this.page.locator(this.radioBtn).click()
+    }
+    async validate_Radio_btn_Selection(){
+        const radioBtnYes_text=await this.page.locator(this.radioBtntextYes).textContent()
+        await this.page.locator(this.radioBtnYes).click()
+        const After_radioBtnYes_clicked=await this.page.locator(this.radioBtnExpectedText).textContent()
+        await expect(radioBtnYes_text).toEqual(After_radioBtnYes_clicked)
+        const radioBtnText_Impressive=await this.page.locator(this.radioBtntextImpressive).textContent()
+        await this.page.locator(this.radioBtnImpressive).click()
+        const After_radioBtnImpressive_clicked=await this.page.locator(this.radioBtnExpectedText).textContent()
+        await expect(radioBtnText_Impressive).toEqual(After_radioBtnImpressive_clicked)
     }
 }
