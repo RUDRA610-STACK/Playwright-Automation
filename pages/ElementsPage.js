@@ -1,4 +1,4 @@
-const { expect } = require("allure-playwright")
+const { expect } = require("@playwright/test")
 const testdata=JSON.parse(JSON.stringify(require("../tests/testdataPage.json")))
 exports.ElementsPage=
 class ElementsPage{
@@ -14,6 +14,16 @@ class ElementsPage{
         this.validateEmail=page.locator("#email")
         this.validateCurrentAddress=page.locator("//p[@id='currentAddress']")
         this.validatepermanentAddress=page.locator("//p[@id='permanentAddress']")
+        this.checkbox="//span[text()='Check Box']"
+        this.selectCheckbox="//*[@role='checkbox']"
+        this.selectedCheckBox="//span[@class='text-success']"
+        this.checkHome="//span[@aria-label='Select Home']"
+        this.checkDesktop="//span[@aria-label='Select Desktop']"
+        this.checkDocuments="//span[@aria-label='Select Documents']"
+        this.checkOffice="//span[@aria-label='Select Office']"
+        this.homeExtension="//span[@aria-label='Select Home']/preceding-sibling::span[@class='rc-tree-switcher rc-tree-switcher_close']"
+        this.desktopExtension="//span[@aria-label='Select Desktop']/preceding-sibling::span[@class='rc-tree-switcher rc-tree-switcher_close']"
+        this.documentsExtension="//span[@aria-label='Select Documents']/preceding-sibling::span[@class='rc-tree-switcher rc-tree-switcher_close']"
     }
     async validatePageURL(){
         await expect(this.page).toHaveURL("https://demoqa.com/elements")
@@ -29,15 +39,38 @@ class ElementsPage{
         await this.page.locator(this.txtBtnSubmit).click()
     }
     
-    async validateDetailsEnteredInTextbox(){
-        const name=testdata.name
-        const email=testdata.email
-        const currentAddress=testdata.currentAddress
-        const permanentAddress=testdata.permanentAddress
+    async validateDetailsEnteredInTextbox(name, email, currentAddress, permanentAddress){
+        // const name=testdata.name
+        // const email=testdata.email
+        // const currentAddress=testdata.currentAddress
+        // const permanentAddress=testdata.permanentAddress
         await expect(this.validateName).toContainText(name)
         await expect(this.validateEmail).toContainText(email)
         await expect(this.validateCurrentAddress).toContainText(currentAddress)
         await expect(this.validatepermanentAddress).toContainText(permanentAddress)
+    }
+    async clickCheckbox(){
+        await this.page.locator(this.checkbox).click()
+        await this.page.locator(this.homeExtension).click()
+        await this.page.locator(this.documentsExtension).click()
+        await this.page.locator(this.desktopExtension).click()
+        await this.page.locator(this.checkDesktop).click()
+        await this.page.locator(this.checkDocuments).click()
+    }
+    async validatCheckboxSelection(){
 
+        const allCheckbox=await this.page.locator(this.selectedCheckBox).allTextContents()
+        const isChecked = await this.page.locator("//*[@area-checked='true']").all();
+        const notChecked = await this.page.locator("//*[@area-checked='false']").all();
+        for(const check of isChecked){
+            const labelText = await check.locator("//span[@class='rc-tree-title']").textContent();
+            const expectedText = labelText.trim().toLowerCase();
+            await expect(allCheckbox).toContain(expectedText)
+        }
+        for(const checks of notChecked){
+            const labelText = await checks.locator("//span[@class='rc-tree-title']").textContent();
+            const expectedText = labelText.trim().toLowerCase();
+            await expect(allCheckbox).not.toContain(expectedText)
+        }
     }
 }
