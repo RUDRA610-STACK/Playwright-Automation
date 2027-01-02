@@ -5,5 +5,19 @@
     "name":"mukesh",
     "email":"mukesh1@gmail.com", 
     "currentAddress":"At/po-kankadahad, sadar, dhenkanal, Odisha, India",
-    "permanentAddress":"At/po-Sarangpur, Sribantpur, Jajpur, Odisha, India"  
+    "permanentAddress":"At/po-Sarangpur, Sribantpur, Jajpur, Odisha, India",  
+    "firstNameHeader":"First Name",
+    "lastNameHeader":"Last Name",
+    "AgeHeader":"Age",
+    "EmailHeader":"Email",
+    "salaryHeader":"Salary",
+    "departmentHeader":"Department",
+    "actionHeader":"Action",
+    "firstName":"Rudranarayan",
+    "lastName":"Behera",
+    "Age":"28",
+    "Email":"rchiku199@gmail.com",
+    "salary":"100000",
+    "department":"Quality"
+    
 }
